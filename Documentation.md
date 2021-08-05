@@ -1,0 +1,1 @@
+Please head over to [https://app.gitbook.com/@upgrade-platform/s/upgrade-documentation/](https://app.gitbook.com/@upgrade-platform/s/upgrade-documentation/) to read the UpGrade documentation.
