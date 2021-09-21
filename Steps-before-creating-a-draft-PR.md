@@ -20,7 +20,7 @@ If you don't have added the playpower upgrade repo url, you can check and add us
 * git remote add pplupgrade https://github.com/PlaypowerLabs/UpGrade.git
 * git fetch --all
 * git checkout --track pplupgrade/development
-* git merge <YourlocalFixBranchName>
+* git merge "YourlocalFixBranchName"
 * git push pplupgrade development (you need github access to this repository)
 * Check for status of github actions to deploy frontend and backend based on your changes here: https://github.com/PlaypowerLabs/UpGrade/actions
 * Check for your changes to reflect on dev environment: https://upgrade-dev.edoptimize.com/login
