@@ -14,11 +14,11 @@ Testing in playpower repo:
 
 Steps for merging branch into pplupgrade/development repo:
 
-If you don't have added the playpower repo url, you can add using below two commands to check and add:
+If you don't have added the playpower upgrade repo url, you can check and add using first two commands:
 
 * git remote -v
 * git remote add pplupgrade https://github.com/PlaypowerLabs/UpGrade.git
-
+* git fetch --all
 * git checkout --track pplupgrade/development
 * git merge <YourlocalFixBranchName>
 * git push pplupgrade development (you need github access to this repository)
