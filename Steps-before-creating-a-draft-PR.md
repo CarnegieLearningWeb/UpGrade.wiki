@@ -1,11 +1,16 @@
-
 Things to do before a PR in your local system before you check on development environment:
 
-1. Build Bundle:
-	Execute `npm run build:prod` command in "frontend" directory before creating a PR so that we know in advance for breaking changes in the bundle. (This will run commands `npm run test` and `ng test` for step 2 and 3, if you want to run test coverage follow step 2)
-2. Test Cases: For the test coverage report in backend, use `npm run test:coverage` in "backend/packages/Upgrade" directory instead of just `npm run test` which will generate the folder named coverage. There will be a file named index.html  which will show you the depth report about the statements, branches, functions etc covered by the testcases. It would be better to see the report after updating the code that whether the new code is covered by the test cases or not.
-3. Angular Frontend Test cases: Change directory to frontend and run command: `ng test`
-4. Merge PR in development branch of playpower Upgrade github repo using below steps: (in this build and test cases would run as well)
+Frontend:
+
+1. Build Bundle: Execute `npm run build:prod` command in "frontend" directory before creating a PR so that we know in advance for breaking changes in the bundle. (This will run commands `npm run test` and `ng test` for step 2 and 3, if you want to run test coverage follow step 1 of backend)
+2. In case you want to separately run Angular Frontend Test cases: Change directory to frontend and run command: `ng test`. (Optional)
+
+Backend:
+
+1. Test Cases: Execute `npm run test` command in "backend/packages/Upgrade" directory. Or for the test coverage report, use `npm run test:coverage` in "backend/packages/Upgrade" directory instead of just `npm run test` which will generate the folder named coverage. There will be a file named index.html  which will show you the depth report about the statements, branches, functions etc covered by the testcases. It would be better to see the report after updating the code that whether the new code is covered by the test cases or not.
+
+Testing in playpower repo:
+1. Merge PR in development branch of playpower Upgrade github repo using below steps: (in this build and test cases would run as well)
 
 Steps for merging branch into pplupgrade/development repo.
 * git remote add pplupgrade https://github.com/PlaypowerLabs/UpGrade.git
