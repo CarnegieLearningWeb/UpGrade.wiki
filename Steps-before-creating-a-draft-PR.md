@@ -13,9 +13,12 @@ Testing in playpower repo:
 1. Merge PR in development branch of playpower Upgrade github repo using below steps: (in this build and test cases would run as well)
 
 Steps for merging branch into pplupgrade/development repo:
+
+If you don't have added the playpower repo url, you can add using below two commands to check and add:
+
 * git remote -v
-If you don't have added the playpower repo url, you can add using below command:
 * git remote add pplupgrade https://github.com/PlaypowerLabs/UpGrade.git
+
 * git checkout --track pplupgrade/development
 * git merge <YourlocalFixBranchName>
 * git push pplupgrade development (you need github access to this repository)
