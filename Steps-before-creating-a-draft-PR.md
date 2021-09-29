@@ -19,7 +19,7 @@ If you don't have added the playpower upgrade repo url, you can check and add us
 * git remote -v
 * git remote add pplupgrade https://github.com/PlaypowerLabs/UpGrade.git (only once for the first PR)
 * git fetch --all
-* git checkout --track pplupgrade/development (only once for the first PR)
+* git checkout --track pplupgrade/development (only once for the first PR, else use: git checkout development)
 * git merge "YourlocalFixBranchName"
 * git push pplupgrade development (you need github access to this repository)
 * Check for status of github actions to deploy frontend and backend based on your changes here: https://github.com/PlaypowerLabs/UpGrade/actions
