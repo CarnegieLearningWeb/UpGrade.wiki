@@ -2,7 +2,7 @@ Things to do before a PR in your local system before you check on development en
 
 Frontend:
 
-1. Build Bundle: Execute `npm run build:prod` command in "frontend" directory before creating a PR so that we know in advance for breaking changes in the bundle. (This will run commands `npm run test` and `ng test` for step 2 and 3, if you want to run test coverage follow step 1 of backend)
+1. Build Bundle: Execute `npm run build:prod` command in "frontend" directory before creating a PR so that we know in advance for breaking changes in the bundle. (This will run commands `npm run test` and `ng test` for step 2, if you want to run test coverage follow step 1 of backend)
 2. In case you want to separately run Angular Frontend Test cases: Change directory to frontend and run command: `ng test`. (Optional)
 
 Backend:
