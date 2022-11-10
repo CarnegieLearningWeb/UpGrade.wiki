@@ -1,4 +1,4 @@
-The following is pulled from a PR comment that got out of hand because we have no real documentation on how NGRX works in our app. I think there is also some good guidance here for how to use event-driven / observable / rxjs patterns to reactively manage data changes versus sprinkling little boolean flags and redundant conditional checks all over our components to manage data changes after-the-fact.
+The following is pulled from a [PR comment](https://github.com/CarnegieLearningWeb/UpGrade/pull/592#issuecomment-1310925284) that got out of hand because we have no real documentation on how NGRX works in our app. I think there is also some good guidance here for how to use event-driven / observable / rxjs patterns to reactively manage data changes versus sprinkling little boolean flags and redundant conditional checks all over our components to manage data changes after-the-fact.
 
 ---
 
