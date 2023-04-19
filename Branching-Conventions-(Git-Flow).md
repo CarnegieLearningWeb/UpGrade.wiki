@@ -77,7 +77,7 @@ If issues are found in production...
 - After run, do Create Release again to deploy the hotfix test branch to staging.
 [ temporarily using staging env for hotfix instead of release code]
 - After deploying the hotfix to production, we would need merge the `hotfix/release-v1.2.1` code down into current `releases/v1.2`, `dev`, and `main`
-- Delete hotfix branch
+- Redeploy the release code in AWS
 
 
 
