@@ -23,10 +23,19 @@ git checkout feature/dockerized-local-mooclet-engine
 
 ## Create a `docker_local.env`
 
-no modification should be necessary, but this is where to fiddle with your specific docker config needs if necessary
 ```bash
 cp docker_local.env.example docker_local.env
 ```
+
+no modification should be necessary, but this is where to fiddle with your specific docker config needs if necessary
+
+## Create a `secure.py` file
+
+```bash
+cp secure.py.example mooclet_engine/mooclet_engine/settings
+```
+
+Modify: uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
 
 ## Modify the PostGres port in `docker_local.docker-compose.yml` to avoid port conflict (optional, but probably necessary)
 
