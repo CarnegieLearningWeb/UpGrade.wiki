@@ -35,7 +35,11 @@ no modification should be necessary, but this is where to fiddle with your speci
 cp secure.py.example mooclet_engine/mooclet_engine/settings/secure.py
 ```
 
-Modify: uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
+Modify 2 small things:
+
+1. uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
+
+2. set `ACTIVE_DATABASE_CONFIG` from `dev` to `docker_local`.
 
 ## Modify the PostGres port in `docker_local.docker-compose.yml` to avoid port conflict (optional, but probably necessary)
 
