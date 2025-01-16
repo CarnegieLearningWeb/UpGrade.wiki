@@ -15,14 +15,22 @@ git clone git@github.com:Simon-Initiative/mooclet-engine.git
 ```
 
 ## Switch to my branch with dockerized local setup:
+
 ```bash
 cd mooclet-engine
 git checkout feature/dockerized-local-mooclet-engine
 ```
 
+## Create a `docker_local.env`
+
+no modification should be necessary, but this is where to fiddle with your specific docker config needs if necessary
+```bash
+cp docker_local.env.example docker_local.env
+```
+
 ## Modify the PostGres port in `docker_local.docker-compose.yml` to avoid port conflict (optional, but probably necessary)
 
-If running UpGrade backend, port `5432` will conflict as the postgres default port. The quick modification to allow running both is to change `ports` value in `docker_local.docker-compose.yml` to `5433:5432` like so:
+If running UpGrade backend, port `5432` will conflict as the postgres default port. The quick modification to allow running both is to change `ports` value in `docker_local.docker-compose.yml` from `5432:5432` to `5433:5432` like so:
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/ebed2ef0-27e0-49f8-b20e-f33f620961f4" />
 
