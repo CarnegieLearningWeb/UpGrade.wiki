@@ -32,7 +32,7 @@ no modification should be necessary, but this is where to fiddle with your speci
 ## Create a `secure.py` file
 
 ```bash
-cp secure.py.example mooclet_engine/mooclet_engine/settings
+cp secure.py.example mooclet_engine/mooclet_engine/settings/secure.py
 ```
 
 Modify: uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
