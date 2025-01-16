@@ -154,7 +154,7 @@ If both applications can start up, you should be able to test out the connection
             "type": "private"
         }
     },
-    "filterMode": "excludeAll",
+    "filterMode": "includeAll",
     "queries": [],
     "endOn": null,
     "enrollmentCompleteCondition": null,
