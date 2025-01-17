@@ -63,13 +63,13 @@ Plunk that token in your Upgrade `.env` file for `MOOCLETS_API_TOKEN`. If you do
 
 <img width="664" alt="image" src="https://github.com/user-attachments/assets/b1d1bb89-9107-4fe3-868e-8e482a8edd63" />
 
-Note also that if UpGrade is also running in a container, you will need to modify this line as well to help docker map to it's internal "localhost":
+Note also that if UpGrade is also running in a container, you will need to modify `MOOCLETS_HOST_URL` as well to help docker map to it's internal "localhost":
 
 `MOOCLETS_HOST_URL=http://host.docker.internal:8000/`
 
 ## Test it out
 
-If both applications can start up, you should be able to test out the connection by sending this via postman request. This will use UpGrade's API to proxy a call to Mooclet API (may likely need to set the Upgrade Authorization Bearer token). If success, you're up and running. 🎉 
+Launch/restart UpGrade. If both applications can start up, you should be able to test out the connection by sending this via postman request. This will use UpGrade's API to proxy a call to Mooclet API (may likely need to set the Upgrade Authorization Bearer token). If success, you're up and running. 🎉 
 
 `POST http://localhost:3030/api/experiments`
 
