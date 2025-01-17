@@ -35,11 +35,7 @@ no modification should be necessary, but this is where to fiddle with your speci
 cp secure.py.example mooclet_engine/mooclet_engine/settings/secure.py
 ```
 
-Modify 2 small things:
-
-1. uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
-
-2. set `ACTIVE_DATABASE_CONFIG` from `dev` to `docker_local`.
+Note: uncomment the line with `SECRET_KEY` in your `secure.py`. Since this a local thing, I don't think you need a real encrypted key here, this works for me.
 
 ## Modify the PostGres port in `docker_local.docker-compose.yml` to avoid port conflict (optional, but probably necessary)
 
@@ -49,43 +45,27 @@ If running UpGrade backend, port `5432` will conflict as the postgres default po
 
 ## Launch the container
 ```bash
-cd mooclet_engine # you will run this from the path mooclet-engine/mooclet_engine, notice the hyphen and underscore to keep it confusing
-docker-compose -f docker_local.docker-compose.yml up -d 
+cd mooclet_engine # you will run this from the dir of the docker compose file (mooclet-engine/mooclet_engine notice the sneaky hyphen and underscore!)
+
+docker-compose -f docker_local.docker-compose.yml --env-file ./docker_local.env up --build
 ```
 
 If that is successful, you will see this in the mooclet-api logs, this is the API up and ready for business:
 
-`Watching for file changes with StatReloader`
-
-## Create an upgrade superuser
-
-Once container is up, go into the terminal _inside the container_ (in Docker desktop, select the container and then open "Terminal") and run this to create a user. It won't work outside the container.
-
-```python
-python manage.py createsuperuser
+```
+Generated token <some-token> for user mooclet_admin
+Watching for file changes with StatReloader
 ```
 
-Follow the prompts to create a user, you can name it whatever you want, but remember the username and password. I used `upgrade` for both the username and password, for instance.
+## Use the generated API token in upgrade `.env`
 
-<img width="845" alt="image" src="https://github.com/user-attachments/assets/3ca829f0-633d-44bc-b006-d88db3961e23" />
-
-## Get an API token
-
-Visit `localhost:8000/admin.` You should see a Django UI login screen like this. Login with that username and password.
-
-<img width="406" alt="image" src="https://github.com/user-attachments/assets/0aea6139-4f43-4320-a1e6-ff3a45bfb252" />
-
-Then create an API token, click on `Add` in the `Tokens` section, then choose your username from dropdown, click save to create. 
-
-<img width="639" alt="image" src="https://github.com/user-attachments/assets/3845fe40-7f01-4fe0-a967-b478518725ec" />
-
-You should end up with an API token for your user that looks like this:
-
-<img width="408" alt="image" src="https://github.com/user-attachments/assets/fac1e175-d4b5-4f70-8488-bbe0fde1bee8" />
-
-## Plunk that token in your Upgrade `.env` file for `MOOCLETS_API_TOKEN`. If you don't have the other values your env, you will need these, they will not need modified:
+Plunk that token in your Upgrade `.env` file for `MOOCLETS_API_TOKEN`. If you don't have the other values your env, you will need these, they will not need modified:
 
 <img width="664" alt="image" src="https://github.com/user-attachments/assets/b1d1bb89-9107-4fe3-868e-8e482a8edd63" />
+
+Note also that if UpGrade is also running in a container, you will need to modify this line as well to help docker map to it's internal "localhost":
+
+`MOOCLETS_HOST_URL=http://host.docker.internal:8000/`
 
 ## Test it out
 
